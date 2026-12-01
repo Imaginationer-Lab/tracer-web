@@ -38,7 +38,7 @@ export function ProviderDetailMobile({
   alternatives,
   guide,
 }: ProviderDetailMobileProps) {
-  const status = describeProviderStatus(provider, statusLoad)
+  const status = describeProviderStatus(statusLoad)
 
   return (
     <MobileDetailLayout
@@ -47,7 +47,7 @@ export function ProviderDetailMobile({
       onBack={onBack}
       status={
         <>
-          <StatusPill label={status.label} tone={status.tone} marker={status.marker} />
+          <StatusPill label={status.label} tone={status.tone} marker={status.marker} variant={status.variant} />
           <span>{status.meta}</span>
         </>
       }

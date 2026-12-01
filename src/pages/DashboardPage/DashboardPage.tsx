@@ -45,7 +45,7 @@ export function DashboardPage() {
   const result = load.phase === 'done' ? load.analysis.result : null
   const providers = result?.providers ?? NO_PROVIDERS
 
-  const { statuses, refetch } = useProviderStatuses(providers)
+  const { statuses, refetch } = useProviderStatuses(providers, { analysisId })
   const { selected, selectProvider, backToList } = useProviderSelection(providers, isMobile)
   const detail = useProviderDetail(analysisId, selected?.id)
   const alternatives = useProviderAlternatives(analysisId, selected?.id)

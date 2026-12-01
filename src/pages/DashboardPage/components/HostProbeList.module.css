@@ -83,6 +83,10 @@
     color: var(--color-success);
   }
 
+  &[data-tone='warning'] {
+    color: var(--color-warning-deep);
+  }
+
   &[data-tone='error'] {
     color: var(--color-error);
   }

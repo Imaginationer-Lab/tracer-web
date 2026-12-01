@@ -93,7 +93,7 @@ function Loaded({
   data: ProviderAlternatives
   onOpenFile?: (path: string) => void
 }) {
-  const { statuses } = useProviderStatuses(data.alternatives)
+  const { statuses } = useProviderStatuses(data.alternatives, { officialOnly: true })
   const ownPaths = new Set(provider.files.map((file) => file.path))
   // 지금 서비스의 근거 파일만 누를 수 있다 (다른 파일은 근거 패널에 없음)
   const fileOpener = (path: string) => (onOpenFile && ownPaths.has(path) ? onOpenFile : undefined)
