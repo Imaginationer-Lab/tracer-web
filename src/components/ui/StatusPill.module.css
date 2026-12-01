@@ -50,3 +50,10 @@
   background: var(--color-hairline-soft);
   color: var(--color-body);
 }
+
+/* 직접 확인: 공식 상태와 출처가 달라서 바탕 없이 1px 선으로 그린다 (글자·점 색은 tone 그대로) */
+.outline {
+  padding: 1px 7px;
+  border: 1px solid var(--color-hairline);
+  background: var(--color-surface);
+}

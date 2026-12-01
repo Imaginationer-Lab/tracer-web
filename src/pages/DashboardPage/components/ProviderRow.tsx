@@ -18,7 +18,7 @@ interface ProviderRowProps {
  * 공급자 한 줄. 행 전체가 선택 버튼이고(겹쳐 놓은 투명 버튼), "다시 조회"는 그 위에 따로 눌린다.
  */
 export function ProviderRow({ provider, statusLoad, selected, replayStatus, onSelect, onRetryStatus }: ProviderRowProps) {
-  const status = describeProviderStatus(provider, statusLoad)
+  const status = describeProviderStatus(statusLoad)
 
   return (
     <li className={styles.row} data-selected={selected || undefined} data-replay={replayStatus !== undefined || undefined}>
@@ -35,7 +35,13 @@ export function ProviderRow({ provider, statusLoad, selected, replayStatus, onSe
             <strong>{provider.name}</strong>
             <span className={styles.role}>{provider.role}</span>
           </span>
-          <StatusPill label={status.label} tone={status.tone} marker={status.marker} className={styles.pill} />
+          <StatusPill
+            label={status.label}
+            tone={status.tone}
+            marker={status.marker}
+            variant={status.variant}
+            className={styles.pill}
+          />
         </div>
         <div className={styles.meta}>
           <span>

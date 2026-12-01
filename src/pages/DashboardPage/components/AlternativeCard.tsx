@@ -12,7 +12,7 @@ const MAX_FILES = 3
 interface AlternativeCardProps {
   alternative: Alternative
   features: UsedFeature[]
-  /** statusSupport가 live일 때의 공식 상태 */
+  /** statusSupport가 live일 때만 조회한 상태 (공식 상태) */
   statusLoad: ProviderStatusLoad | undefined
   /** 근거로 이동할 수 있는 파일이면 이동 함수를, 아니면 undefined를 돌려준다 */
   fileOpener: (path: string) => ((path: string) => void) | undefined
@@ -23,14 +23,22 @@ export function AlternativeCard({ alternative, features, statusLoad, fileOpener 
   const rows = coverageRows(alternative, features)
   const { settings, files } = alternative.changes
   const shownFiles = files.slice(0, MAX_FILES)
-  const status = alternative.statusSupport === 'live' ? describeProviderStatus(alternative, statusLoad) : null
+  const status = alternative.statusSupport === 'live' ? describeProviderStatus(statusLoad) : null
 
   return (
     <li className={styles.card}>
       <div className={styles.top}>
         <span className={styles.name}>{alternative.name}</span>
         <span className={styles.fit}>{alternative.fitLabel}</span>
-        {status && <StatusPill label={status.label} tone={status.tone} marker={status.marker} className={styles.status} />}
+        {status && (
+          <StatusPill
+            label={status.label}
+            tone={status.tone}
+            marker={status.marker}
+            variant={status.variant}
+            className={styles.status}
+          />
+        )}
       </div>
       <p className={styles.summary}>{alternative.summary}</p>
 
